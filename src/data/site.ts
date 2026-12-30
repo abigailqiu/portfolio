@@ -7,7 +7,7 @@ export const site = {
   about: [
     "Hi! I'm Abigail (Abby). I was born in Seattle and raised in Chandler, Arizona. My interests are in human computer interaction and applied AI. I'm trying to find the right balance between AI and non-AI assisted work in my projects and learning.",
   ],
-  marquee: ['ceramics', 'photography', 'music', 'tech', 'reading'],
+  marquee: ['early', 'birds', 'just', 'get', 'tired', 'earlier'],
   email: 'abigailqiu@gmail.com',
   links: [
     { label: 'github', href: 'https://github.com/abigailqiu' },

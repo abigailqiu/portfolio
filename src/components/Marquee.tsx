@@ -3,7 +3,7 @@ import styles from './Marquee.module.css'
 
 // Each group is long enough to fill a wide screen on its own, and the track
 // scrolls exactly one group's width, so the loop has no visible seam.
-const REPEATS = 4
+const REPEATS = 3
 
 export function Marquee() {
   const group = Array.from({ length: REPEATS }, () => site.marquee).flat()

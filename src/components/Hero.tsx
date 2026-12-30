@@ -34,7 +34,7 @@ export function Hero() {
 
       <div className={styles.art}>
         <div className={styles.portraitCard}>
-          <img src="/work/profile.jpg" alt="Abigail Qiu" className={styles.portraitImg} />
+          <img src="/work/profile-dress.jpg" alt="Abigail Qiu" className={styles.portraitImg} />
         </div>
         <Star style={{ position: 'absolute', top: 10, left: -10 }} />
         <Wave style={{ position: 'absolute', bottom: 3, right: -14, width: 84 }} />

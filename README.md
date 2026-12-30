@@ -15,6 +15,7 @@ npm run preview    # serve dist/ locally
 
 - **You**: `src/data/site.ts` — name, hero sentence, rotating identity words, annotations, "currently" list, about paragraphs, skills, marquee, email, links. Anything in `[brackets]` is a placeholder.
 - **Projects**: `src/data/projects.ts` — one object per project. Adding an entry adds a card on the home page, a page at `/work/<slug>`, and prev/next links. Put images in `public/work/<slug>/` and set `cover`, `gallery[].src`, or `sections[].media` to `/work/<slug>/file.jpg`.
+- **For Fun**: `forFun` (its page) and `forFunCard` (the card under About), both in `projects.ts`.
 - **Résumé**: drop `resume.pdf` into `public/`.
 
 ## Deploy

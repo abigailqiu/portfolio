@@ -65,6 +65,76 @@
   margin-top: 8px;
 }
 
+.fun {
+  grid-column: 1 / -1;
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+  background: var(--card);
+  border: var(--line);
+  border-radius: 20px;
+  padding: 28px;
+  transform: rotate(var(--tilt));
+  box-shadow: var(--shadow);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.fun:hover {
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.fun:hover .open {
+  color: var(--tomato);
+  gap: 10px;
+}
+
+.funCopy {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.h3 {
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.funBlurb {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.open {
+  font-weight: 600;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  transition: gap 0.2s var(--ease), color 0.2s;
+}
+
+.funPhotos {
+  flex: 2 1 560px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.funPhotos img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: var(--line);
+}
+
 @media (max-width: 1024px) {
   .noteCol,
   .copy {
@@ -72,6 +142,9 @@
   }
   .noteCol {
     order: 2;
+  }
+  .fun {
+    order: 3;
   }
 }
 
@@ -81,5 +154,12 @@
   }
   .para {
     font-size: 18px;
+  }
+  .funPhotos {
+    flex-basis: 100%;
+    gap: 8px;
+  }
+  .funPhotos img {
+    height: 130px;
   }
 }

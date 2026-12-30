@@ -19,11 +19,18 @@ function Frame({ f, className = '' }: { f: Framed; className?: string }) {
     transform: f.tilt ? `rotate(${f.tilt}deg)` : undefined,
     boxShadow: f.shadow === false ? 'none' : undefined,
   }
-  return (
+  const frame = (
     <div className={`${styles.frame} ${f.tilt ? styles.frameTilt : ''} ${className}`} style={style}>
       <Media media={f.media} className={styles.frameMedia} fit={f.fit ?? 'cover'} />
       {f.caption && <CaptionTag c={f.caption} />}
     </div>
+  )
+  if (!f.note) return frame
+  return (
+    <figure className={styles.figure}>
+      {frame}
+      <figcaption className={`hand ${styles.figNote}`}>{f.note}</figcaption>
+    </figure>
   )
 }
 
@@ -37,11 +44,13 @@ export function ProjectPage() {
     <article>
       <header className={`container ${styles.head}`}>
         <div className={styles.titleBlock}>
-          <div className={styles.metaRow}>
-            <span className="tag" style={{ background: p.tagBg }}>
-              {p.tag}
-            </span>
-          </div>
+          {p.tag && (
+            <div className={styles.metaRow}>
+              <span className="tag" style={{ background: p.tagBg }}>
+                {p.tag}
+              </span>
+            </div>
+          )}
           <h1 className={styles.h1}>{p.title}</h1>
           <p className={styles.summary}>{p.summary}</p>
         </div>
@@ -71,7 +80,7 @@ export function ProjectPage() {
             media={p.hero ?? p.cover}
             swatch={p.swatch}
             className={styles.heroMedia}
-            style={{ height: p.heroHeight }}
+            style={p.heroHeight ? { ['--hero-h' as string]: `${p.heroHeight}px` } : undefined}
             interactive
           />
           {p.heroCaption && <CaptionTag c={p.heroCaption} />}
@@ -94,6 +103,13 @@ export function ProjectPage() {
                   ))}
                 </p>
               )}
+              {s.steps && (
+                <ol className={`${styles.para} ${styles.steps}`}>
+                  {s.steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              )}
               {s.media && <Frame f={s.media} />}
             </div>
           ))}
@@ -103,6 +119,16 @@ export function ProjectPage() {
             {p.side.map((item, i) =>
               item.type === 'media' ? (
                 <Frame key={i} f={item} />
+              ) : item.type === 'book' ? (
+                <div key={i} className={`${styles.marginNote} ${styles.book}`}>
+                  <span className="tape" aria-hidden="true" />
+                  <img src={item.cover} alt={`Cover of ${item.title} by ${item.author}`} className={styles.bookCover} />
+                  <div className={styles.bookText}>
+                    <p className={`hand ${styles.bookLabel}`}>{item.label}</p>
+                    <p className={`display ${styles.bookTitle}`}>{item.title}</p>
+                    <p className={styles.marginBody}>by {item.author}</p>
+                  </div>
+                </div>
               ) : (
                 <div key={i} className={styles.marginNote}>
                   <span className="tape" aria-hidden="true" />
@@ -124,26 +150,28 @@ export function ProjectPage() {
         )}
       </section>
 
-      <section className={styles.pager}>
-        <div className={`container ${styles.pagerInner}`}>
-          {prev && (
-            <Magnetic strength={6} className={styles.pagerWrap}>
-              <Link to={`/work/${prev.slug}`} className={styles.pagerLink}>
-                <span className={styles.pagerLabel}>← previous</span>
-                <span className={`display ${styles.pagerTitle}`}>{prev.title}</span>
-              </Link>
-            </Magnetic>
-          )}
-          {next && (
-            <Magnetic strength={6} className={styles.pagerWrap}>
-              <Link to={`/work/${next.slug}`} className={`${styles.pagerLink} ${styles.pagerRight}`}>
-                <span className={styles.pagerLabel}>next →</span>
-                <span className={`display ${styles.pagerTitle}`}>{next.title}</span>
-              </Link>
-            </Magnetic>
-          )}
-        </div>
-      </section>
+      {(prev || next) && (
+        <section className={styles.pager}>
+          <div className={`container ${styles.pagerInner}`}>
+            {prev && (
+              <Magnetic strength={6} className={styles.pagerWrap}>
+                <Link to={`/work/${prev.slug}`} className={styles.pagerLink}>
+                  <span className={styles.pagerLabel}>← previous</span>
+                  <span className={`display ${styles.pagerTitle}`}>{prev.title}</span>
+                </Link>
+              </Magnetic>
+            )}
+            {next && (
+              <Magnetic strength={6} className={styles.pagerWrap}>
+                <Link to={`/work/${next.slug}`} className={`${styles.pagerLink} ${styles.pagerRight}`}>
+                  <span className={styles.pagerLabel}>next →</span>
+                  <span className={`display ${styles.pagerTitle}`}>{next.title}</span>
+                </Link>
+              </Magnetic>
+            )}
+          </div>
+        </section>
+      )}
     </article>
   )
 }

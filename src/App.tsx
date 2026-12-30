@@ -29,7 +29,6 @@ export default function App() {
   return (
     <>
       <Cursor />
-      <ScrollManager />
       <Nav />
       <AnimatePresence mode="wait" initial={false}>
         <motion.main
@@ -44,6 +43,8 @@ export default function App() {
             <Route path="/work/:slug" element={<ProjectPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          {/* inside the keyed page so it reruns once the new page (and its sections) has mounted */}
+          <ScrollManager />
         </motion.main>
       </AnimatePresence>
       <Footer />

@@ -49,7 +49,7 @@ export function Media({ media, note, swatch, className, imgClassName, interactiv
           playsInline
           preload="metadata"
           className={imgClassName}
-          style={{ width: '100%', height: '100%', objectFit: fit, display: 'block' }}
+          style={{ width: '100%', height: '100%', objectFit: fit, objectPosition: media.position ?? 'center', display: 'block' }}
         />
       </div>
     )

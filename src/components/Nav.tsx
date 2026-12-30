@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
+import { forFun } from '../data/projects'
 import { site } from '../data/site'
 import { Magnetic } from './Magnetic'
 import { Squiggle } from './Squiggle'
@@ -8,6 +9,7 @@ import styles from './Nav.module.css'
 export function Nav() {
   const { pathname } = useLocation()
   const home = pathname === '/'
+  const onForFun = pathname === `/work/${forFun.slug}`
   const anchor = (id: string) => (home ? `#${id}` : `/#${id}`)
 
   return (
@@ -39,8 +41,8 @@ export function Nav() {
           </>
         ) : (
           <Magnetic strength={8}>
-            <Link to="/#work" className="btn btn--sm">
-              <span aria-hidden="true">←</span> all work
+            <Link to={onForFun ? '/' : '/#work'} className="btn btn--sm">
+              <span aria-hidden="true">←</span> {onForFun ? 'back home' : 'all work'}
             </Link>
           </Magnetic>
         )}

@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { forFun, forFunCard } from '../data/projects'
 import { site } from '../data/site'
 import styles from './About.module.css'
 
@@ -18,6 +20,24 @@ export function About() {
           </p>
         ))}
       </div>
+      <Link
+        to={`/work/${forFun.slug}`}
+        className={styles.fun}
+        style={{ ['--tilt' as string]: `${forFun.tilt}deg` }}
+      >
+        <div className={styles.funCopy}>
+          <h3 className={styles.h3}>{forFun.title}</h3>
+          <p className={styles.funBlurb}>{forFun.summary}</p>
+          <span className={styles.open}>
+            open <span aria-hidden="true">→</span>
+          </span>
+        </div>
+        <div className={styles.funPhotos}>
+          {forFunCard.photos.map((ph) => (
+            <img key={ph.src} src={ph.src} alt={ph.alt} loading="lazy" style={{ objectPosition: ph.position }} />
+          ))}
+        </div>
+      </Link>
     </section>
   )
 }

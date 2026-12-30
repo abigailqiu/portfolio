@@ -2,7 +2,7 @@ export type ProjectLink = { label: string; href: string }
 
 export type MediaRef =
   | { kind: 'image'; src: string; alt?: string; position?: string }
-  | { kind: 'video'; src: string; poster?: string }
+  | { kind: 'video'; src: string; poster?: string; position?: string }
   | { kind: 'stl'; src: string; color?: string; background?: string }
 
 export type Caption = { text: string; tone?: 'light' | 'dark' }
@@ -11,6 +11,8 @@ export type Caption = { text: string; tone?: 'light' | 'dark' }
 export type Framed = {
   media: MediaRef
   caption?: Caption
+  /** handwritten line under the frame */
+  note?: string
   tilt?: number
   height?: number
   aspect?: string
@@ -23,6 +25,8 @@ export type ProjectSection = {
   body?: string
   /** Lines rendered as separate rows (used for the "recent favorites" list) */
   lines?: string[]
+  /** Numbered list */
+  steps?: string[]
   media?: Framed
 }
 
@@ -31,6 +35,7 @@ export type Fact = { label: string; value?: string; links?: ProjectLink[] }
 export type SideItem =
   | ({ type: 'media' } & Framed)
   | { type: 'note'; title: string; body?: string; bullets?: { lead: string; text: string }[] }
+  | { type: 'book'; label: string; title: string; author: string; cover: string }
 
 export type Project = {
   slug: string
@@ -85,7 +90,7 @@ export const projects: Project[] = [
     sections: [
       {
         heading: 'overview',
-        body: 'Our atmosphere holds about six times more water than every lake and river combined. Most ways of getting at it either need high humidity (fog nets) or a lot of energy (refrigeration). Desiccants well in drier conditions, so the question was whether a cheap, natural, high-surface-area material could carry a desiccant coating and capture water. Clay is porous, handles heat, and was already being used for water and food jars centuries ago.',
+        body: 'Our atmosphere holds about six times more water than every lake and river combined. Most ways of getting at it either need high humidity (fog nets) or a lot of energy (refrigeration). Desiccants work well in drier conditions, so the question was whether a cheap, natural, high-surface-area material could carry a desiccant coating and capture water. Clay is porous, handles heat, and was already being used for water and food jars centuries ago.',
       },
       {
         heading: 'making the disks',
@@ -176,8 +181,8 @@ export const projects: Project[] = [
     summary:
       'I pulled my 2026 Spotify streaming history of ~24,000 plays across ~5,400 songs. I trained a word2vec model on my listening sessions, so songs I play in the same sessions end up near each other.',
     facts: [
-      { label: 'tools', value: 'Python, TouchDesigner' },
-      { label: 'time', value: 'ongoing' },
+      { label: 'tools', value: 'Python, pandas, UMAP, scikit-learn, TouchDesigner' },
+      { label: 'time', value: 'November 2026' },
       { label: 'links', links: [{ label: 'github', href: 'https://github.com/abigailqiu/spot_visual' }] },
     ],
     sections: [
@@ -210,52 +215,117 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'for-fun',
-    title: 'For Fun!',
+    slug: 'whos-this-again',
+    title: "Who's This Again?",
     tag: 'personal',
-    year: '',
-    swatch: '#EFE3C2',
-    tagBg: '#F6EBC9',
-    tilt: -1,
-    cover: { kind: 'image', src: '/work/off-hours/gardner-museum.jpg', alt: 'The courtyard of the Isabella Stewart Gardner Museum', position: 'center 30%' },
-    hero: { kind: 'image', src: '/work/off-hours/me.jpg', alt: 'Abigail and friends in Halloween costumes', position: 'center 40%' },
-    heroCaption: { text: "Halloween 2026 (I'm on the very right)", tone: 'light' },
+    year: '2026',
+    swatch: '#1E1B16',
+    tagBg: '#FFD6CC',
+    tilt: 1.2,
+    cover: { kind: 'image', src: '/work/whos-this-again/card.jpg', alt: 'The shortcut answering a question about a character in a book', position: 'left top' },
+    hero: { kind: 'video', src: '/work/whos-this-again/demo.mp4', poster: '/work/whos-this-again/demo-poster.jpg', position: 'center top' },
+    heroHeight: 700,
+    heroNote: 'asking about Ivan in Intermezzo',
     summary:
-      'I love eating good food and playing pickleball or tennis; in my free time, I like to try new things and really want to learn how to DJ!',
+      "A shortcut for when you're in the middle of a book and can't remember something or someone from before. Highlight some text, ask a question, and it answers using only what you've already read. NO SPOILERS!!!",
+    facts: [
+      { label: 'tools', value: 'Python, FastAPI, Gemini API, Apple Shortcuts' },
+      { label: 'time', value: 'December 2026' },
+      { label: 'links', links: [{ label: 'github ↗', href: 'https://github.com/abigailqiu/whos-this-again' }] },
+    ],
     sections: [
       {
-        heading: 'recent favorite...',
-        lines: ['Book: Taiwan Travelogue', 'Movie: You Can See Everything', 'Song: Back to the Start — BUNT.', "Podcast: Don't Be Ugly"],
+        heading: 'bad memory...',
+        body: "I like to take long breaks between reading sessions, so I'm often picking up in the middle of a book after a few weeks or months. I know what's happened, but I can't remember some of the smaller details, and I don't want to flip all the way back to find them.",
       },
       {
-        media: {
-          media: { kind: 'image', src: '/work/off-hours/sunset.jpg', alt: 'Sunset in Jeju' },
-          caption: { text: 'sunset in Jeju, Korea', tone: 'light' },
-          height: 370,
-          tilt: -1.5,
-        },
+        heading: 'how it works',
+        steps: [
+          'The shortcut sends the highlighted text, my question, and the book title to an API I wrote.',
+          "The API opens the EPUB and finds the highlighted text. That's how it knows where I am, since page numbers change with font size.",
+          'It cuts the book off right there, so nothing after the highlight gets sent to the LLM.',
+          'Gemini answers using only that text, not anything it already knows about the book.',
+        ],
+      },
+      {
+        heading: 'the shortcut',
+        body: "I read in Apple Books, so it's built for that. On Mac, I share the highlighted text straight to the shortcut. On iPhone and iPad, I have a slightly different shortcut where I copy the text and run it from Control Center.",
       },
     ],
     side: [
       {
-        type: 'media',
-        media: { kind: 'image', src: '/work/off-hours/gardner-museum.jpg', alt: 'Gardner Museum' },
-        caption: { text: 'ISG Museum', tone: 'light' },
-        height: 320,
-        tilt: -1.5,
+        type: 'book',
+        label: 'currently reading:',
+        title: 'Intermezzo',
+        author: 'Sally Rooney',
+        cover: '/work/whos-this-again/intermezzo-cover.jpg',
       },
       {
         type: 'media',
-        media: { kind: 'image', src: '/work/off-hours/brunch.jpg', alt: 'Brunch' },
-        caption: { text: 'Brunch at Tatte', tone: 'dark' },
-        height: 300,
-        tilt: 1,
+        media: { kind: 'image', src: '/work/whos-this-again/shortcut-workflow.jpg', alt: "The shortcut's steps on Mac" },
+        aspect: '836 / 784',
+        note: "the shortcut's workflow",
+        shadow: false,
       },
     ],
   },
 ]
 
-export const getProject = (slug: string | undefined) => projects.find((p) => p.slug === slug)
+/** Not a project: gets a page at /work/for-fun, but is linked from About instead of the grid and prev/next. */
+export const forFun: Project = {
+  slug: 'for-fun',
+  title: 'For Fun!',
+  tag: '',
+  year: '',
+  swatch: '#EFE3C2',
+  tagBg: '#F6EBC9',
+  tilt: 0.6,
+  cover: { kind: 'image', src: '/work/off-hours/me.jpg', alt: 'Abigail and friends in Halloween costumes', position: 'center 40%' },
+  heroCaption: { text: "Halloween 2026 (I'm on the very right)", tone: 'light' },
+  summary:
+    'I love eating good food, reading, and playing pickleball/tennis. I enjoy trying new things and really want to learn how to DJ!',
+  sections: [
+    {
+      heading: 'recent favorite...',
+      lines: ['Book: Taiwan Travelogue', 'Movie: You Can See Everything', 'Song: Back to the Start — BUNT.', "Podcast: Don't Be Ugly"],
+    },
+    {
+      media: {
+        media: { kind: 'image', src: '/work/off-hours/sunset.jpg', alt: 'Sunset in Jeju' },
+        caption: { text: 'sunset in Jeju, Korea', tone: 'light' },
+        height: 370,
+        tilt: -1.5,
+      },
+    },
+  ],
+  side: [
+    {
+      type: 'media',
+      media: { kind: 'image', src: '/work/off-hours/gardner-museum.jpg', alt: 'Gardner Museum' },
+      caption: { text: 'ISG Museum', tone: 'light' },
+      height: 320,
+      tilt: -1.5,
+    },
+    {
+      type: 'media',
+      media: { kind: 'image', src: '/work/off-hours/brunch.jpg', alt: 'Brunch' },
+      caption: { text: 'Brunch at Tatte', tone: 'dark' },
+      height: 300,
+      tilt: 1,
+    },
+  ],
+}
+
+/** The For Fun card under About */
+export const forFunCard = {
+  photos: [
+    { src: '/work/off-hours/gardner-museum.jpg', alt: 'Courtyard of the Gardner Museum', position: 'center 30%' },
+    { src: '/work/off-hours/sunset.jpg', alt: 'Sunset in Jeju', position: 'center' },
+    { src: '/work/off-hours/brunch.jpg', alt: 'Brunch at Tatte', position: 'center 75%' },
+  ],
+}
+
+export const getProject = (slug: string | undefined) => [...projects, forFun].find((p) => p.slug === slug)
 
 export const neighbours = (slug: string) => {
   const i = projects.findIndex((p) => p.slug === slug)

@@ -1,5 +1,5 @@
 .section {
-  padding-top: 96px;
+  padding-top: 80px;
   padding-bottom: 64px;
   display: flex;
   flex-direction: column;
@@ -25,8 +25,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
 }
 
 .card {
@@ -57,11 +57,11 @@
 }
 
 .coverWrap {
-  height: 200px;
+  height: 280px;
 }
 
 .cover {
-  height: 200px;
+  height: 280px;
   border-radius: 12px;
   border: 2px solid var(--ink);
   display: flex;
@@ -110,12 +110,6 @@
   min-height: 360px;
   color: var(--muted);
   text-align: center;
-}
-
-@media (max-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 720px) {
